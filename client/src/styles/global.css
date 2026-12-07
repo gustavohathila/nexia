@@ -1,0 +1,81 @@
+:root {
+  --bg: #070810;
+  --bg-2: #0b1020;
+  --surface: #111629;
+  --surface-2: #151c33;
+  --surface-3: #1b2440;
+  --border: #26334a;
+  --border-soft: rgba(38, 51, 74, 0.6);
+  --cyan: #31ddf5;
+  --blue: #388bff;
+  --purple: #a855f7;
+  --magenta: #d946ef;
+  --text: #e5edf8;
+  --text-2: #8996aa;
+  --text-3: #5d6a80;
+  --ok: #3ddc97;
+  --danger: #ff5c7a;
+  --warn: #f5b84a;
+  /* Acento âmbar do protocolo de inicialização (detalhes luminosos). */
+  --amber: #ff9f45;
+
+  /* aliases usados pelos componentes antigos (mantidos no projeto) */
+  --pink: var(--magenta);
+  --violet: var(--purple);
+  --text-2-legacy: var(--text-2);
+  --surface-legacy: var(--surface);
+
+  --font: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --header-h: 52px;
+  --footer-h: 28px;
+  --left-w: 292px;
+  --right-w: 420px;
+  --z-drawer: 30;
+  --z-overlay: 20;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: none; background: none; padding: 0; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+::selection { background: rgba(49, 221, 245, 0.28); }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(137, 150, 170, 0.22); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(137, 150, 170, 0.4); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

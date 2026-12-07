@@ -1,0 +1,84 @@
+.mono { font-family: var(--mono); }
+
+.cc {
+  height: 100%; display: flex; flex-direction: column;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(168, 85, 247, 0.07), transparent), var(--bg);
+}
+.cc-grid {
+  flex: 1; min-height: 0; display: grid;
+  grid-template-columns: var(--left-w) minmax(0, 1fr) var(--right-w);
+}
+.cc-left, .cc-right { min-height: 0; background: var(--bg-2); }
+.cc-left { border-right: 1px solid var(--border); overflow-y: auto; }
+.cc-right { border-left: 1px solid var(--border); display: flex; flex-direction: column; }
+.cc-core { min-width: 0; min-height: 0; position: relative; }
+.cc-overlay, .cc-left-close { display: none; }
+
+/* ---------- Header ---------- */
+.sh {
+  height: var(--header-h); flex-shrink: 0; display: flex; align-items: center; gap: var(--sp-4);
+  padding: 0 var(--sp-4); border-bottom: 1px solid var(--border); background: var(--bg-2);
+}
+.sh-menu { display: none; color: var(--text-2); padding: 6px; border-radius: 6px; }
+.sh-menu:hover { color: var(--cyan); background: var(--surface); }
+.sh-brand { display: flex; align-items: center; gap: 10px; }
+.sh-logo {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1.5px solid var(--cyan);
+  background: radial-gradient(circle, var(--magenta) 0 3px, transparent 4px);
+  box-shadow: 0 0 10px rgba(49, 221, 245, 0.35);
+}
+.sh-name { margin: 0; font-size: 14px; font-weight: 650; letter-spacing: 0.12em; line-height: 1.1; }
+.sh-sub { font-size: 11px; color: var(--text-2); }
+.sh-spacer { flex: 1; }
+.sh-state {
+  display: flex; align-items: center; gap: 8px; padding: 3px 10px; font-size: 11.5px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); color: var(--c);
+  border-radius: 999px; background: color-mix(in srgb, var(--c) 8%, transparent);
+}
+.sh-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+.sh-chip {
+  display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-2);
+  padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px;
+}
+.sh-chip[data-ok="true"] .sh-dot { color: var(--ok); box-shadow: 0 0 6px var(--ok); }
+.sh-chip[data-ok="false"] .sh-dot { color: var(--danger); }
+.sh-chip[data-ok] .sh-dot { background: currentColor; }
+.sh-model { font-size: 11.5px; }
+.sh-clock { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
+.sh-time { font-family: var(--mono); font-size: 14px; color: var(--cyan); font-variant-numeric: tabular-nums; }
+.sh-date { font-size: 11px; color: var(--text-2); }
+
+/* ---------- Footer ---------- */
+.sf {
+  height: var(--footer-h); flex-shrink: 0; display: flex; align-items: center; gap: var(--sp-5);
+  padding: 0 var(--sp-4); font-size: 10.5px; color: var(--text-3);
+  border-top: 1px solid var(--border); background: var(--bg-2); overflow: hidden; white-space: nowrap;
+}
+.sf [data-ok="true"] { color: var(--ok); }
+.sf [data-ok="false"] { color: var(--danger); }
+.sf-end { margin-left: auto; }
+
+/* ---------- Tablet: sidebar esquerda vira gaveta ---------- */
+@media (max-width: 1180px) {
+  .cc-grid { grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); }
+  .sh-menu { display: block; }
+  .cc-left {
+    position: fixed; top: var(--header-h); bottom: var(--footer-h); left: 0; width: min(320px, 88vw);
+    z-index: var(--z-drawer); transform: translateX(-100%); transition: transform 0.2s ease;
+    border-right: 1px solid var(--border);
+  }
+  .cc-left.open { transform: none; }
+  .cc-overlay { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: var(--z-overlay); }
+  .cc-left-close { display: block; position: absolute; top: 8px; right: 10px; color: var(--text-2); z-index: 1; }
+  .sh-model { display: none; }
+}
+
+/* ---------- Mobile: coluna única ---------- */
+@media (max-width: 760px) {
+  .cc-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(190px, 34%) minmax(0, 1fr); }
+  .cc-right { border-left: none; border-top: 1px solid var(--border); }
+  .sh-sub, .sh-chip, .sf span:not(:first-child) { display: none; }
+  .sh-clock { display: none; }
+  .sh { gap: var(--sp-3); }
+}

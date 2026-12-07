@@ -1,0 +1,113 @@
+.input-bar {
+  flex-shrink: 0;
+  padding: 10px 24px 14px;
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+
+.input-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 10px 10px 10px 16px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.input-shell:focus-within {
+  border-color: rgba(240, 74, 168, 0.55);
+  box-shadow: 0 0 0 3px rgba(240, 74, 168, 0.12), 0 0 24px rgba(155, 107, 255, 0.08);
+}
+
+.input-textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.5;
+  max-height: 160px;
+  padding: 4px 0;
+}
+
+.input-textarea::placeholder {
+  color: var(--text-3);
+}
+
+.input-textarea:disabled {
+  opacity: 0.6;
+}
+
+.input-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--magenta), var(--violet));
+  color: #fff;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+.input-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.input-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.input-btn:disabled {
+  background: var(--surface-3);
+  color: var(--text-3);
+  opacity: 1;
+}
+
+.input-btn-stop {
+  background: var(--surface-3);
+  color: var(--pink);
+  border: 1px solid rgba(240, 74, 168, 0.4);
+}
+
+.input-btn-stop:hover {
+  background: rgba(240, 74, 168, 0.12);
+}
+
+.input-footer {
+  max-width: 820px;
+  margin: 6px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  color: var(--text-3);
+  min-height: 16px;
+  padding: 0 4px;
+}
+
+.input-counter.over {
+  color: var(--danger);
+}
+
+.input-tip {
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .input-bar {
+    padding: 8px 12px 12px;
+  }
+
+  .input-tip {
+    display: none;
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+Thumbs.db
+# Cache de falas essenciais do Edge-TTS (jarvis/data/tts-cache) — áudio
+# gerado localmente, regenerável, nunca versionado.
+data/
