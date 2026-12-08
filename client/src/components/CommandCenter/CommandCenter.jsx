@@ -27,7 +27,7 @@ export function SystemHeader({ coreState, providerReady, providerLabel, model, o
       <div className="sh-brand">
         <span className="sh-logo" aria-hidden="true" />
         <div>
-          <h1 className="sh-name">J.A.R.V.I.S.</h1>
+          <h1 className="sh-name">N.e.x.I.A</h1>
           <div className="sh-sub">Central de comando</div>
         </div>
       </div>
