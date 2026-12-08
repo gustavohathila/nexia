@@ -28,7 +28,7 @@ export default function Header({
       </button>
 
       <div className="header-identity">
-        <h1 className="header-name">N.E.X.I.A/h1>
+        <h1 className="header-name">N.e.x.I.A/h1>
         <span className="header-status" data-status={generationStatus}>
           <span className="header-status-dot" aria-hidden="true" />
           {STATUS_LABELS[generationStatus] ?? "Pronto"}
